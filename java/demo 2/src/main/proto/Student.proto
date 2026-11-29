@@ -1,0 +1,30 @@
+
+syntax = "proto3";
+
+package stocktrading;
+option  java_multiple_files=true;
+option java_package="com.aryan.grpc";
+option  java_outer_classname="StockTradingProto";
+
+
+service StockTradingService{
+  rpc getStockPrice(StockRequest) returns (StockResponse);
+  rpc getAllStockPrice(Empty) returns (StockRespnseList);
+}
+
+message StockRequest{
+  string stock_symbol=1;
+}
+
+message StockResponse{
+  string stock_symbol=1;
+  double price=2;
+  string timestamp=3;
+
+}
+
+message Empty{}
+
+message StockRespnseList {
+  repeated StockResponse stockResponseList=1;
+}
